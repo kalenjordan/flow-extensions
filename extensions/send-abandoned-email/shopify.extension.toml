@@ -5,10 +5,13 @@ type = "flow_action"
 
 description = "Send an event to Klaviyo to trigger a Klaviyo abandoned cart email flow"
 runtime_url = "https://flow-extensions--development.gadget.app/send-abandoned-email"
+config_page_url = "https://flow-extensions--development.gadget.app/action"
+config_page_preview_url = "https://flow-extensions--development.gadget.app/api/action-preview"
+validation_url = "https://flow-extensions--development.gadget.app/action-validation"
 
 [settings]
 
-  [[settings.fields]]
+[[settings.fields]]
   type = "customer_reference"
   required = true
 

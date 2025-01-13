@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+import { useAppBridge } from "@shopify/app-bridge-react";
+import { Card, Text, BlockStack, Layout, Page } from "@shopify/polaris";
+
+export default function ActionPreview() {
+  const app = useAppBridge();
+  const [stepReference, setStepReference] = useState(null);
+  const [properties, setProperties] = useState(null);
+
+  useEffect(() => {
+    if (!app) return;
+
+    const cleanup = app.intents.register({
+      action: "preview",
+      onIntent: (intent) => {
+        const stepRef = intent.type.split("/").pop();
+        setStepReference(stepRef);
+        setProperties(intent.data);
+      }
+    });
+
+    return cleanup;
+  }, [app]);
+
+  return (
+    <Page>
+      <Layout>
+        <Layout.Section>
+          <Card>
+            <BlockStack gap="400">
+              <Text variant="headingMd" as="h2">
+                Abandoned Cart Email Configuration Preview
+              </Text>
+              <BlockStack gap="200">
+                <Text variant="bodyMd" as="p">
+                  This action will send an abandoned cart email to the selected customer using the following template:
+                </Text>
+                <Text variant="bodyMd" as="p" fontWeight="bold">
+                  {properties?.checkout_links_template || "No template configured"}
+                </Text>
+              </BlockStack>
+            </BlockStack>
+          </Card>
+        </Layout.Section>
+      </Layout>
+    </Page>
+  );
+}

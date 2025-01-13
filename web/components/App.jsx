@@ -19,6 +19,8 @@ import {
 import { api } from "../api";
 import AboutPage from "../routes/about";
 import Index from "../routes/index";
+import ActionConfiguration from "../routes/action";
+import ActionValidation from "../routes/action-validation";
 import "./App.css";
 
 function Error404() {
@@ -42,6 +44,8 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Index />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/action" element={<ActionConfiguration />} />
+        <Route path="/action-validation" element={<ActionValidation />} />
         <Route path="*" element={<Error404 />} />
       </Route>
     )
