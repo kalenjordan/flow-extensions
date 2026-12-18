@@ -1,5 +1,5 @@
-const FETCH_ABANDONMENT_QUERY = `#graphql
-  {
+const FETCH_ABANDONMENT_QUERY = `
+  query {
     abandonment(id: "$abandonmentId") {
       id
       abandonedCheckoutPayload {
